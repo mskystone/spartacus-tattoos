@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spartacus Tattoos | Dallas, TX</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Lato', sans-serif; background: #111; color: #e0e0e0; }
+
+  .demo-banner {
+    background: #c62828;
+    color: #fff;
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+  .demo-banner a { color: #ffcdd2; text-decoration: underline; }
+
+  nav {
+    background: #0a0a0a;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #c62828;
+  }
+  .nav-logo { font-family: 'Oswald', sans-serif; font-size: 24px; font-weight: 700; color: #fff; letter-spacing: 3px; text-transform: uppercase; }
+  .nav-logo span { color: #c62828; }
+  .nav-links { display: flex; gap: 30px; }
+  .nav-links a { color: #ccc; text-decoration: none; font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; transition: color 0.3s; }
+  .nav-links a:hover { color: #c62828; }
+
+  .hero {
+    background: #0a0a0a;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: 'S';
+    position: absolute;
+    font-family: 'Oswald', sans-serif;
+    font-size: 500px;
+    font-weight: 700;
+    color: rgba(198,40,40,0.04);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 700px; }
+  .hero-tagline { font-family: 'Oswald', sans-serif; color: #c62828; font-size: 13px; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 20px; }
+  .hero h1 { font-family: 'Oswald', sans-serif; font-size: 72px; font-weight: 700; color: #fff; line-height: 0.9; text-transform: uppercase; margin-bottom: 20px; }
+  .hero h1 span { display: block; color: #c62828; }
+  .hero p { font-size: 16px; color: #999; line-height: 1.9; margin: 24px 0 36px; max-width: 500px; margin-left: auto; margin-right: auto; }
+  .btn { display: inline-block; background: #c62828; color: #fff; padding: 14px 40px; font-family: 'Oswald', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; transition: all 0.3s; }
+  .btn:hover { background: #b71c1c; transform: translateY(-2px); }
+  .btn-outline { background: transparent; border: 2px solid #c62828; color: #c62828; margin-left: 14px; }
+  .btn-outline:hover { background: #c62828; color: #fff; }
+
+  .divider { height: 4px; background: linear-gradient(90deg, #c62828, #ff5252, #c62828); }
+
+  section { padding: 80px 40px; }
+
+  .services { background: #111; }
+  .services h2 { font-family: 'Oswald', sans-serif; font-size: 42px; font-weight: 700; color: #fff; text-align: center; text-transform: uppercase; margin-bottom: 8px; }
+  .red-line { width: 60px; height: 4px; background: #c62828; margin: 12px auto 50px; }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2px; max-width: 1100px; margin: 0 auto; }
+  .service-card { background: #1a1a1a; padding: 36px 28px; border-left: 3px solid transparent; transition: all 0.3s; }
+  .service-card:hover { border-left-color: #c62828; background: #1f1f1f; }
+  .service-num { font-family: 'Oswald', sans-serif; font-size: 48px; font-weight: 700; color: rgba(198,40,40,0.2); line-height: 1; margin-bottom: 12px; }
+  .service-card h3 { font-family: 'Oswald', sans-serif; color: #fff; font-size: 20px; font-weight: 700; text-transform: uppercase; margin-bottom: 10px; letter-spacing: 1px; }
+  .service-card p { color: #888; font-size: 14px; line-height: 1.7; }
+
+  .about { background: #0a0a0a; }
+  .about-inner { display: flex; gap: 60px; align-items: stretch; max-width: 1100px; margin: 0 auto; flex-wrap: wrap; }
+  .about-text { flex: 1; min-width: 280px; }
+  .about-text h2 { font-family: 'Oswald', sans-serif; font-size: 42px; font-weight: 700; color: #fff; text-transform: uppercase; margin-bottom: 8px; }
+  .about-text p { color: #999; line-height: 1.9; font-size: 15px; margin-bottom: 16px; }
+  .about-sidebar { flex: 0 0 300px; display: flex; flex-direction: column; gap: 2px; }
+  .sidebar-stat { background: #c62828; padding: 28px; text-align: center; }
+  .sidebar-stat .big { font-family: 'Oswald', sans-serif; font-size: 52px; font-weight: 700; color: #fff; line-height: 1; }
+  .sidebar-stat p { color: rgba(255,255,255,0.8); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; margin-top: 6px; }
+  .sidebar-dark { background: #1a1a1a; padding: 28px; text-align: center; flex: 1; display: flex; align-items: center; justify-content: center; }
+  .sidebar-dark p { color: #666; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; line-height: 1.6; }
+
+  .contact { background: #111; }
+  .contact h2 { font-family: 'Oswald', sans-serif; font-size: 42px; font-weight: 700; color: #fff; text-align: center; text-transform: uppercase; margin-bottom: 8px; }
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2px; max-width: 900px; margin: 50px auto 0; }
+  .contact-card { background: #1a1a1a; padding: 30px; text-align: center; border-top: 3px solid #c62828; }
+  .contact-card .icon { font-size: 28px; margin-bottom: 12px; }
+  .contact-card h4 { font-family: 'Oswald', sans-serif; color: #c62828; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+  .contact-card p { color: #ccc; font-size: 15px; }
+  .contact-card a { color: #ccc; text-decoration: none; }
+  .contact-cta { text-align: center; margin-top: 50px; }
+  .contact-cta p { color: #888; margin-bottom: 20px; font-size: 16px; }
+
+  footer { background: #000; border-top: 3px solid #c62828; padding: 40px; text-align: center; }
+  footer .footer-logo { font-family: 'Oswald', sans-serif; color: #fff; font-size: 24px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 10px; }
+  footer p { color: #444; font-size: 13px; }
+
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 48px; }
+    nav { flex-direction: column; gap: 14px; }
+    .about-inner { flex-direction: column; }
+    .about-sidebar { min-width: auto; width: 100%; }
+    section { padding: 60px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-banner">
+  🔥 WEBSITE PREVIEW — Contact <a href="mailto:morgan@skystonedigital.com">morgan@skystonedigital.com</a> to claim this site
+</div>
+
+<nav>
+  <div class="nav-logo">SPARTACUS<span> TATTOOS</span></div>
+  <div class="nav-links">
+    <a href="#services">Work</a>
+    <a href="#about">Artist</a>
+    <a href="#contact">Book</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tagline">Custom Tattoo Artist · Dallas, TX</div>
+    <h1>Spartacus<span>Durant</span></h1>
+    <p>Bold. Original. Legendary. Award-winning tattoo artistry in Dallas, Texas — by appointment and walk-in. Your vision, executed with precision.</p>
+    <a href="#contact" class="btn">Book Appointment</a>
+    <a href="#about" class="btn btn-outline">About the Artist</a>
+  </div>
+</section>
+<div class="divider"></div>
+
+<section class="services" id="services">
+  <h2>The Work</h2>
+  <div class="red-line"></div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <h3>Custom Designs</h3>
+      <p>Every tattoo starts with your idea. Spartacus brings your vision to life with original artwork crafted specifically for you — never a flash sheet duplicate.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <h3>Bold Traditional</h3>
+      <p>Classic American Traditional and bold Neo-Trad styles with clean lines, saturated color, and timeless design that ages beautifully.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <h3>Black & Gray Realism</h3>
+      <p>Photorealistic portraits, landscapes, and illustrations in stunning black and gray. Depth, dimension, and flawless shading.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <h3>Color Work</h3>
+      <p>Vibrant, long-lasting color tattoos that pop. From watercolor-inspired pieces to saturated traditional palettes.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <h3>Cover-Ups</h3>
+      <p>Got old ink you regret? Spartacus specializes in cover-up transformations — turning unwanted tattoos into stunning new artwork.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <h3>Consultations</h3>
+      <p>Not sure what you want? Book a free consultation. Spartacus will work with you to develop the perfect concept before any needle touches skin.</p>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-text">
+      <h2>The Artist</h2>
+      <div class="red-line" style="margin-left:0;"></div>
+      <p>Spartacus Durant is a Dallas-based tattoo artist known for his versatility, precision, and commitment to his craft. With years of professional experience and a style that blends bold traditional elements with modern realism, Spartacus has built a loyal following of clients who trust him with their most meaningful work.</p>
+      <p>Operating primarily through word-of-mouth and social media, Spartacus brings an intimate, artist-first approach to every tattoo. No cookie-cutter designs, no rush jobs — just genuine artistry from a passionate Dallas original.</p>
+      <p>Whether you're looking for your first tattoo or adding to a full sleeve, Spartacus will give you a piece that makes a statement and stands the test of time.</p>
+      <a href="#contact" class="btn" style="display:inline-block; margin-top:20px;">Book Your Session</a>
+    </div>
+    <div class="about-sidebar">
+      <div class="sidebar-stat">
+        <div class="big">DTX</div>
+        <p>Dallas, Texas · Born & Bred</p>
+      </div>
+      <div class="sidebar-dark">
+        <p>By Appointment<br>&<br>Walk-Ins Welcome</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Book Your Tattoo</h2>
+  <div class="red-line"></div>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <div class="icon">📍</div>
+      <h4>Location</h4>
+      <p>Dallas, TX</p>
+    </div>
+    <div class="contact-card">
+      <div class="icon">✉️</div>
+      <h4>Email / Book</h4>
+      <p><a href="mailto:spartacustattoo@yahoo.com">spartacustattoo@yahoo.com</a></p>
+    </div>
+    <div class="contact-card">
+      <div class="icon">📱</div>
+      <h4>Instagram</h4>
+      <p>@spartacustattoos</p>
+    </div>
+    <div class="contact-card">
+      <div class="icon">🗓️</div>
+      <h4>Booking</h4>
+      <p>Email to reserve<br>your time slot</p>
+    </div>
+  </div>
+  <div class="contact-cta">
+    <p>Email Spartacus to discuss your design and lock in your appointment.</p>
+    <a href="mailto:spartacustattoo@yahoo.com" class="btn">Email to Book</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Spartacus Tattoos</div>
+  <p>Custom Tattoo Artistry · Dallas, TX</p>
+  <p style="margin-top:10px;">© 2025 Spartacus Durant · All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
